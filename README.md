@@ -1,12 +1,20 @@
 # Satalitte Physics: ORBITAL-OS v2
 
+[![Live demo](https://img.shields.io/badge/live%20demo-online-2ea043?logo=github&logoColor=white)](https://ibra-kdbra.github.io/Satalitte-Physics/)
+[![Physics tests](https://github.com/ibra-kdbra/Satalitte-Physics/actions/workflows/test.yml/badge.svg)](https://github.com/ibra-kdbra/Satalitte-Physics/actions/workflows/test.yml)
+[![Stars](https://img.shields.io/github/stars/ibra-kdbra/Satalitte-Physics?style=flat&logo=github)](https://github.com/ibra-kdbra/Satalitte-Physics/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![three.js](https://img.shields.io/badge/three.js-0.185-black?logo=three.js&logoColor=white)
+
 A real-time **Earth–Moon orbital mechanics sandbox** in the browser. Launch
 satellites, fly them with a propellant-limited engine, run Hohmann transfers,
 watch drag pull a capsule into a fiery re-entry, slingshot a probe around the
 Moon, or follow the real ISS and 11,000 Starlink satellites where they are
 right now, all with real physics and a real sky.
 
-**Live:** https://ibra-kdbra.github.io/Satalitte-Physics/ · the original 2021
+### [▶ Launch the live sandbox](https://ibra-kdbra.github.io/Satalitte-Physics/)
+
+The original 2021
 version is still playable at [`legacy/index.html`](legacy/index.html), and
 the ORBITAL-OS prototype at [`legacy/orbital-os.html`](legacy/orbital-os.html).
 
@@ -166,3 +174,8 @@ in-app help.
 
 This project started in 2021 as a from-scratch satellite physics engine; if you
 like it or use it, please leave a ⭐ on the repository.
+
+## License
+
+The code is [MIT](LICENSE) © ibra-kdbra. Textures, star data and vendored
+libraries keep their own licences, listed in [`docs/CREDITS.md`](docs/CREDITS.md).

@@ -4,7 +4,7 @@
   "description": "Real-time Earth–Moon orbital mechanics sandbox built with three.js, served as static files on GitHub Pages.",
   "private": true,
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/ibra-kdbra/Satalitte-Physics.git"

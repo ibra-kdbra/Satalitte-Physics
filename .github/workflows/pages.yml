@@ -21,15 +21,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Build and upload in one job, deploy in another: the deploy job only starts
+  # once the artifact is fully registered. In a single job, deploy-pages could
+  # look for the artifact a moment too early and fail with "No artifacts named
+  # github-pages were found".
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Physics tests
@@ -43,8 +44,17 @@ jobs:
           v=$(git ls-files -s assets vendor | sha256sum | cut -c1-12)
           sed -i "s/^const ASSET_VERSION = 'dev';/const ASSET_VERSION = '$v';/" sw.js
           grep -q "ASSET_VERSION = '$v'" sw.js
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
