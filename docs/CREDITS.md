@@ -1,5 +1,8 @@
 # Credits
 
+The project's own code is MIT licensed (see [`LICENSE`](../LICENSE)); that licence
+does not cover the files listed here, which keep their own.
+
 Satalitte Physics ships only assets and data whose licences allow
 redistribution. Every file in `assets/` is listed here with its source,
 licence and the processing applied (see `scripts/build-textures.py`, which
